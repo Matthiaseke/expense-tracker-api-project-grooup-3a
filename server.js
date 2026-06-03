@@ -1,3 +1,4 @@
+
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -10,7 +11,17 @@ let expenses = [
     { id: 1, amount: 12.50, category: 'Food', date: '2026-05-25' },
     { id: 2, amount: 45.00, category: 'Transport', date: '2026-05-27' }
 ];
-
+// Landing Page for the base URL
+app.get('/', (req, res) => {
+    res.status(200).send(`
+        <div style="font-family: Arial, sans-serif; text-align: center; margin-top: 100px;">
+            <h1 style="color: #10b981;">🚀 Group 3 Expense Tracker API is Live!</h1>
+            <p style="color: #334155; font-size: 18px;">To view the data endpoints, navigate to: 
+                <a href="/api/expenses" style="color: #0f172a; font-weight: bold;">/api/expenses</a>
+            </p>
+        </div>
+    `);
+});
 // 1. READ ALL (GET)
 app.get('/api/expenses', (req, res) => {
     res.status(200).json(expenses);
